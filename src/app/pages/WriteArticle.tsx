@@ -6,6 +6,7 @@ import {
   CheckCircle2, Clock, Eye, Save, Send, HelpCircle, X,
   Heading, Table, Code, TrendingUp, AlertCircle, Check, PlayCircle, BarChart2
 } from "lucide-react";
+import { useNavigate } from "react-router";
 
 export default function WriteArticle() {
   const [title, setTitle] = useState("");
@@ -21,6 +22,8 @@ export default function WriteArticle() {
   // Autosave simulation
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved">("idle");
   const [lastSaved, setLastSaved] = useState<Date | null>(null);
+  const [published, setPublished] = useState(false);
+  const navigate = useNavigate();
 
   const TRENDING_TAGS = ["AI", "Karir", "Ekonomi", "Pendidikan", "UMKM", "TechLife", "KesehatanMental"];
 
@@ -74,6 +77,20 @@ export default function WriteArticle() {
   return (
     <div className="bg-[#f8fafc] min-h-screen pb-16" style={{ fontFamily: "Inter, sans-serif" }}>
       <main className="max-w-[1200px] mx-auto px-4 py-8">
+        {published && (
+          <div className="mb-6 p-4 bg-green-50 text-green-800 border border-green-200 rounded-xl shadow-sm flex items-center justify-between animate-fadeIn">
+            <div className="flex items-center gap-3">
+              <CheckCircle2 size={24} className="text-green-600" />
+              <div>
+                <h4 className="font-bold">Artikel Berhasil Ditayangkan!</h4>
+                <p className="text-sm">Artikel Anda kini sudah live dan bisa dibaca oleh publik.</p>
+              </div>
+            </div>
+            <button onClick={() => navigate('/dashboard')} className="px-4 py-2 bg-green-600 text-white rounded font-bold hover:bg-green-700 transition-colors">
+              Lihat di Profil
+            </button>
+          </div>
+        )}
         
         {/* SIMPLIFIED PROFILE & STATUS BAR */}
         <div className="flex items-center justify-between mb-8 bg-white p-3 px-5 rounded-full shadow-sm border border-gray-100 max-w-[900px]">
@@ -305,7 +322,7 @@ export default function WriteArticle() {
                 <button className="flex-1 sm:flex-none px-6 py-2.5 text-[13px] font-bold text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors flex items-center justify-center gap-2">
                   <Save size={16} /> Simpan Draft
                 </button>
-                <button className="flex-1 sm:flex-none px-8 py-2.5 text-[14px] font-black text-white bg-orange-500 hover:bg-orange-600 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
+                <button onClick={() => setPublished(true)} className="flex-1 sm:flex-none px-8 py-2.5 text-[14px] font-black text-white bg-orange-500 hover:bg-orange-600 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
                   <Send size={16} /> Tayangkan
                 </button>
               </div>

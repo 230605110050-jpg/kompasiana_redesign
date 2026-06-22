@@ -19,6 +19,12 @@ export default function ArticleDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [isSaved, setIsSaved] = useState(false);
+  const [isFollowing, setIsFollowing] = useState(false);
+  const [hasVoted, setHasVoted] = useState(false);
+  const [votesCount, setVotesCount] = useState(0);
+  const [newComment, setNewComment] = useState("");
+  const [commentsList, setCommentsList] = useState<string[]>([]);
   
   // Scroll to top on mount and attach scroll listener
   useEffect(() => {
@@ -36,6 +42,12 @@ export default function ArticleDetail() {
 
   const allArticles = [HERO, ...SUB_ARTICLES, ...FEED, ...POPULAR_SIDEBAR];
   const article = allArticles.find(a => a.id === Number(id)) || HERO;
+
+  useEffect(() => {
+    if (article) {
+      setVotesCount(article.votes || 0);
+    }
+  }, [article]);
 
   // Split content by double newline to create simple paragraphs
   const contentParagraphs = article.content ? article.content.split('\n\n') : [];
@@ -116,8 +128,11 @@ export default function ArticleDetail() {
               <Share2 size={16} />
             </button>
           </div>
-          <button className="flex items-center gap-2 text-gray-600 hover:text-blue-600 font-medium text-sm transition-colors px-4 py-2 border border-gray-200 rounded-full hover:bg-blue-50">
-            <Bookmark size={16} /> Simpan Artikel
+          <button 
+            onClick={() => setIsSaved(!isSaved)}
+            className={`flex items-center gap-2 font-medium text-sm transition-colors px-4 py-2 border rounded-full ${isSaved ? 'bg-blue-600 text-white border-blue-600' : 'text-gray-600 hover:text-blue-600 border-gray-200 hover:bg-blue-50'}`}
+          >
+            <Bookmark size={16} fill={isSaved ? "currentColor" : "none"} /> {isSaved ? "Tersimpan" : "Simpan Artikel"}
           </button>
         </div>
 
@@ -211,8 +226,11 @@ export default function ArticleDetail() {
                 <button className="p-2.5 text-gray-600 bg-gray-100 hover:bg-gray-200 hover:text-blue-600 rounded-full transition-colors" title="Kirim Pesan">
                   <Mail size={18} />
                 </button>
-                <button className="bg-blue-600 text-white font-bold px-8 py-2 rounded-full hover:bg-blue-700 transition-colors shadow-sm">
-                  Ikuti
+                <button 
+                  onClick={() => setIsFollowing(!isFollowing)}
+                  className={`font-bold px-8 py-2 rounded-full transition-colors shadow-sm ${isFollowing ? 'bg-gray-200 text-gray-700 hover:bg-gray-300' : 'bg-blue-600 text-white hover:bg-blue-700'}`}
+                >
+                  {isFollowing ? 'Mengikuti' : 'Ikuti'}
                 </button>
               </div>
             </div>
@@ -258,24 +276,39 @@ export default function ArticleDetail() {
         </div>
         {/* Area Komentar */}
         <div className="flex items-center gap-4 mb-8 pt-6 border-t border-gray-100">
-          <button className="flex items-center gap-2 text-red-500 hover:bg-red-50 px-4 py-2 rounded-lg transition-colors font-medium">
-            <ThumbsUp size={24} className="fill-current" />
-            <span className="text-lg">{article.votes || 0}</span>
+          <button 
+            onClick={() => {
+              setHasVoted(!hasVoted);
+              setVotesCount(prev => hasVoted ? prev - 1 : prev + 1);
+            }}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors font-medium ${hasVoted ? 'bg-red-50 text-red-600' : 'text-gray-500 hover:bg-red-50 hover:text-red-500'}`}
+          >
+            <ThumbsUp size={24} className={hasVoted ? "fill-current" : ""} />
+            <span className="text-lg">{votesCount}</span>
           </button>
           <button className="flex items-center gap-2 text-gray-500 hover:bg-gray-50 px-4 py-2 rounded-lg transition-colors font-medium">
             <MessageCircle size={24} />
-            <span className="text-lg">{article.comments || 0} Komentar</span>
+            <span className="text-lg">{(article.comments || 0) + commentsList.length} Komentar</span>
           </button>
         </div>
 
-        {/* Form Komentar */}
         <div className="bg-gray-50 p-5 rounded-xl border border-gray-100 mb-8">
           <textarea 
+            value={newComment}
+            onChange={(e) => setNewComment(e.target.value)}
             className="w-full h-[100px] p-3 border border-gray-200 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent mb-3 bg-white"
             placeholder="Tulis komentar Anda di sini..."
           />
           <div className="flex justify-end">
-            <button className="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+            <button 
+              onClick={() => {
+                if (newComment.trim()) {
+                  setCommentsList([newComment, ...commentsList]);
+                  setNewComment("");
+                }
+              }}
+              className="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+            >
               Kirim Komentar
             </button>
           </div>
@@ -402,6 +435,15 @@ export default function ArticleDetail() {
         <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
           <h3 className="font-bold text-lg text-gray-800 mb-5">Komentar Terbaru</h3>
           <div className="flex flex-col gap-4">
+            {commentsList.map((c, i) => (
+              <div key={`new-${i}`} className="flex gap-3">
+                <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-xs font-bold shrink-0">A</div>
+                <div>
+                  <div className="text-xs font-bold text-gray-800">Anda</div>
+                  <div className="text-sm text-gray-600 mt-1 line-clamp-2">"{c}"</div>
+                </div>
+              </div>
+            ))}
             {[1, 2, 3].map(i => (
               <div key={i} className="flex gap-3">
                 <img src={`https://images.unsplash.com/photo-${1500000000000 + i * 10000000}?w=40&h=40&fit=crop`} alt="User" className="w-8 h-8 rounded-full object-cover shrink-0 bg-gray-200" />

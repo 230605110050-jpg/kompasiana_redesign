@@ -128,7 +128,10 @@ export function Header() {
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
           </button>
 
-          <button className="text-gray-600 hover:text-gray-900 transition-colors relative">
+          <button 
+            onClick={() => navigate('/notifications')}
+            className="text-gray-600 hover:text-gray-900 transition-colors relative"
+          >
             <Bell size={22} strokeWidth={1.5} />
           </button>
 
@@ -144,19 +147,20 @@ export function Header() {
             {profileOpen && (
               <div className="absolute top-full right-0 mt-2 bg-white border border-gray-100 shadow-xl z-50 w-[180px] py-2">
                 <ul className="flex flex-col">
-                  {["Profil Saya", "Tulis Artikel", "Chat", "Pengaturan", "Bantuan"].map((item) => (
+                  {["Profil Saya", "Tulis Artikel", "Chat", "Pengaturan", "Bantuan", "Markah"].map((item) => {
+                    const toPath = item === "Profil Saya" ? "/dashboard" :
+                                   item === "Tulis Artikel" ? "/tulis-artikel" :
+                                   item === "Chat" ? "/chat" :
+                                   item === "Pengaturan" ? "/settings" :
+                                   item === "Bantuan" ? "/help" : 
+                                   item === "Markah" ? "/bookmarks" : "#";
+                    return (
                     <li key={item}>
-                      {item === "Profil Saya" ? (
-                        <Link to="/dashboard" className="text-[13px] text-gray-400 hover:text-[#0057b7] transition-colors px-4 py-2 block">{item}</Link>
-                      ) : item === "Tulis Artikel" ? (
-                        <Link to="/tulis-artikel" className="text-[13px] text-gray-400 hover:text-[#0057b7] transition-colors px-4 py-2 block">{item}</Link>
-                      ) : (
-                        <a href="#" className="text-[13px] text-gray-400 hover:text-[#0057b7] transition-colors px-4 py-2 block">{item}</a>
-                      )}
+                        <Link to={toPath} className="text-[13px] text-gray-400 hover:text-[#0057b7] transition-colors px-4 py-2 block">{item}</Link>
                     </li>
-                  ))}
+                  )})}
                   <li className="border-t border-gray-100 mt-2 pt-2">
-                    <a href="#" className="text-[13px] text-white bg-gray-800 hover:bg-black transition-colors px-4 py-2 mx-2 rounded block text-center">Logout</a>
+                    <button onClick={() => navigate('/')} className="w-full text-[13px] text-white bg-gray-800 hover:bg-black transition-colors px-4 py-2 mx-2 rounded block text-center">Logout</button>
                   </li>
                 </ul>
               </div>
@@ -275,7 +279,7 @@ function KompasianaArena() {
           <span className="text-[#0057D8]">KOMPASIANA</span>
           <span className="text-[#FF2955]">ARENA</span>
         </h2>
-        <a href="#" className="text-[13px] text-[#2158A7] font-bold hover:underline">Lihat Semua</a>
+        <Link to="/kategori/arena" className="text-[13px] text-[#2158A7] font-bold hover:underline">Lihat Semua</Link>
       </div>
 
       <div className="flex flex-col md:flex-row gap-8 items-center">
@@ -345,7 +349,7 @@ function TopikPilihanCarousel() { const navigate = useNavigate();
             <div className="h-[4px] bg-[#D91E2E] w-[70px] -mt-[0.5px]"></div>
           </div>
         </div>
-        <a href="#" className="text-[13px] text-[#2158A7] font-bold hover:underline">Selengkapnya</a>
+        <Link to="/kategori/topik-pilihan" className="text-[13px] text-[#2158A7] font-bold hover:underline">Selengkapnya</Link>
       </div>
 
       <div className="relative px-2">
@@ -472,7 +476,7 @@ function TheSeriesSection() {
           <BookOpen size={18} className="text-[#F16B6B]" />
           <h2 className="text-[19px] font-bold text-black tracking-[1px] leading-none uppercase">THE SERIES</h2>
         </div>
-        <a href="#" className="flex items-center gap-1 text-[15px] font-bold text-black hover:text-[#2158A7] transition-colors">
+        <Link to="/kategori/the-series" className="flex items-center gap-1 text-[15px] font-bold text-black hover:text-[#2158A7] transition-colors">
           Selengkapnya <ChevronRight size={16} className="text-gray-400 stroke-[3px]" />
         </a>
       </div>
@@ -728,7 +732,7 @@ function FeedCard({ art, onReport }: { art: Article; onReport: (id: number) => v
 
 // ─── SIDEBAR & EVENT ─────────────────────────────────────────────────────────
 
-function EventSection() {
+function EventSection() { const navigate = useNavigate();
   const ev = EVENTS[0]; // Featured Event
   return (
     <div className="bg-gradient-to-br from-[#0057b7] to-[#1a237e] rounded-xl overflow-hidden shadow-sm text-white mb-6">
@@ -752,7 +756,7 @@ function EventSection() {
           <div className="flex items-center gap-2"><MapPin size={12} /> <span>{ev.location}</span></div>
           <div className="flex items-center gap-2"><Users size={12} /> <span>{ev.participants} Peserta Terdaftar</span></div>
         </div>
-        <button className="w-full bg-white text-[#1a237e] font-bold text-[12px] py-2 rounded mt-2 hover:bg-gray-100 transition-colors">
+        <button onClick={() => navigate('/event')} className="w-full bg-white text-[#1a237e] font-bold text-[12px] py-2 rounded mt-2 hover:bg-gray-100 transition-colors">
           DAFTAR SEKARANG
         </button>
       </div>
@@ -783,7 +787,7 @@ function Sidebar() { const navigate = useNavigate();
         </div>
         <div className="flex flex-wrap gap-2">
           {["#Pilkada2026", "#AI", "#WisataLokal", "#Korupsi", "#TechLife", "#GenZ", "#KesehatanMental"].map((tag) => (
-            <a key={tag} href="#" className="bg-gray-100 hover:bg-blue-50 text-gray-700 hover:text-[#2158A7] text-[12px] font-medium px-3 py-1.5 rounded-full transition-colors border border-transparent hover:border-blue-200">
+            <Link key={tag} to={`/search?q=${tag.substring(1)}`} className="bg-gray-100 hover:bg-blue-50 text-gray-700 hover:text-[#2158A7] text-[12px] font-medium px-3 py-1.5 rounded-full transition-colors border border-transparent hover:border-blue-200">
               {tag}
             </a>
           ))}
@@ -800,7 +804,7 @@ function Sidebar() { const navigate = useNavigate();
             <Users size={18} className="text-[#2158A7]" />
             <h3 className="text-[14px] font-bold text-gray-800 uppercase tracking-wide">Penulis Populer</h3>
           </div>
-          <a href="#" className="text-[11px] text-[#2158A7] font-medium hover:underline">Lihat Semua</a>
+          <Link to="/search" className="text-[11px] text-[#2158A7] font-medium hover:underline">Lihat Semua</Link>
         </div>
         <div className="space-y-4">
           {[
