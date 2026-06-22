@@ -5,6 +5,7 @@ import Home, { Header, NavBar, Footer } from "./pages/Home";
 import ArticleDetail from "./pages/ArticleDetail";
 import CategoryPage from "./pages/CategoryPage";
 import SearchPage from "./pages/SearchPage";
+import WriteArticle from "./pages/WriteArticle";
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/article/:id" element={<ArticleDetail />} />
           <Route path="/kategori/:categoryName" element={<CategoryPage />} />
           <Route path="/search" element={<SearchPage />} />
+          <Route path="/tulis-artikel" element={<WriteArticle />} />
         </Routes>
 
         <Footer />

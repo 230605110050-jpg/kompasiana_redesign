@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import {
   FileText, Eye, MessageCircle, Users, TrendingUp,
   Image as ImageIcon, Edit3, Target, Trophy, ChevronRight,
@@ -219,10 +220,10 @@ export default function Dashboard() {
                       <p className="text-[13px] text-gray-500 mb-6 max-w-sm">
                         Dapatkan pembaca pertama Anda, bagikan gagasan, dan bangun reputasi Anda di Kompasiana.
                       </p>
-                      <button className="bg-[#2158A7] hover:bg-[#1a4690] text-white font-bold text-[13px] px-6 py-2.5 rounded-full transition-colors flex items-center gap-2 shadow-sm">
+                      <Link to="/tulis-artikel" className="bg-[#2158A7] hover:bg-[#1a4690] text-white font-bold text-[13px] px-6 py-2.5 rounded-full transition-colors flex items-center gap-2 shadow-sm">
                         <PlusCircle size={16} />
                         Tulis Artikel
-                      </button>
+                      </Link>
                     </div>
                   ) : (
                     /* FILLED LIST (REDESIGNED) */

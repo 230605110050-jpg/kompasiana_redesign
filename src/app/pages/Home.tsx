@@ -121,7 +121,10 @@ export function Header() {
             <Search size={22} strokeWidth={1.5} />
           </button>
 
-          <button className="text-gray-600 hover:text-gray-900 transition-colors">
+          <button 
+            onClick={() => navigate('/tulis-artikel')}
+            className="text-gray-600 hover:text-gray-900 transition-colors"
+          >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
           </button>
 
@@ -145,6 +148,8 @@ export function Header() {
                     <li key={item}>
                       {item === "Profil Saya" ? (
                         <Link to="/dashboard" className="text-[13px] text-gray-400 hover:text-[#0057b7] transition-colors px-4 py-2 block">{item}</Link>
+                      ) : item === "Tulis Artikel" ? (
+                        <Link to="/tulis-artikel" className="text-[13px] text-gray-400 hover:text-[#0057b7] transition-colors px-4 py-2 block">{item}</Link>
                       ) : (
                         <a href="#" className="text-[13px] text-gray-400 hover:text-[#0057b7] transition-colors px-4 py-2 block">{item}</a>
                       )}
